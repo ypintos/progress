@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<title>Mi Progreso ♡</title>
+<meta name="description" content="Seguimiento de tu progreso en cambio físico: peso, medidas, entrenamiento, calorías, fotos e InBody." />
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#FBF7F2" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Mi Progreso" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link rel="icon" href="icons/icon-192.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div id="onboarding" style="display:none;"></div>
+
+<div id="app" style="display:none;">
+  <div class="topbar">
+    <div class="topbar-row">
+      <div class="brand"><h1>Mi Progreso</h1><span class="heart">♡</span></div>
+      <button class="icon-btn" id="settings-icon-btn">⚙️</button>
+    </div>
+    <p class="quote-banner" id="topbar-quote"></p>
+
+    <div class="ring-card">
+      <div class="ring-wrap">
+        <svg viewBox="0 0 84 84">
+          <circle class="ring-track" cx="42" cy="42" r="34"></circle>
+          <circle class="ring-track" cx="42" cy="42" r="24"></circle>
+          <circle class="ring-time" id="ring-time" cx="42" cy="42" r="34"></circle>
+          <circle class="ring-goal" id="ring-goal" cx="42" cy="42" r="24"></circle>
+        </svg>
+        <div class="ring-center">
+          <div class="num" id="ring-num">0%</div>
+          <div class="lbl">tiempo</div>
+        </div>
+      </div>
+      <div class="ring-info">
+        <p class="goal-text" id="ring-goal-text"></p>
+        <div id="ring-days" style="font-size:12px;color:var(--ink-soft);"></div>
+        <div class="ring-legend">
+          <span><span class="dot sage"></span> tiempo del reto</span>
+          <span><span class="dot rose"></span> avance a la meta</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="view active" id="view-hoy"></div>
+  <div class="view" id="view-calendario"></div>
+  <div class="view" id="view-progreso"></div>
+  <div class="view" id="view-fotos"></div>
+  <div class="view" id="view-ajustes"></div>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-view="hoy"><span class="ni-icon">📝</span>Hoy</button>
+    <button class="nav-item" data-view="calendario"><span class="ni-icon">📅</span>Calendario</button>
+    <button class="nav-item" data-view="progreso"><span class="ni-icon">📈</span>Progreso</button>
+    <button class="nav-item" data-view="fotos"><span class="ni-icon">📷</span>Fotos</button>
+    <button class="nav-item" data-view="ajustes"><span class="ni-icon">⚙️</span>Ajustes</button>
+  </nav>
+</div>
+
+<div class="sheet-overlay" id="sheet-overlay">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <h3 class="sheet-title" id="sheet-title"></h3>
+    <div id="sheet-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+</script>
+<script src="utils.js"></script>
+<script src="db.js"></script>
+<script src="charts.js"></script>
+<script src="pdfParse.js"></script>
+<script src="ai.js"></script>
+<script src="main.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
